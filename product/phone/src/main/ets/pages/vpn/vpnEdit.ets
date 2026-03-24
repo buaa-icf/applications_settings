@@ -15,11 +15,11 @@
 
 import { BusinessError } from '@ohos.base';
 import router from '@ohos.router';
-import vpn from '@ohos.net.vpn';
 import util from '@ohos.util';
 import window from '@ohos.window';
 import OpenVpnEdit from './openVpnEdit';
 import IpsecVpnEdit from './ipsecVpnEdit';
+import { addSysVpnConfig, deleteSysVpnConfig } from '../../compat/vpnCompat';
 import { TextWithInput, Selector, SELECTER_VPNTYPE, deviceTypeInfo } from './customComponent';
 import { VpnTypeModel } from '../../model/vpnImpl/VpnTypeModel';
 import { VpnConnectModel } from '../../model/vpnImpl/VpnConnectModel';
@@ -85,7 +85,7 @@ export struct VpnEdit {
       this.vpnConfig.vpnId = util.generateRandomUUID();
     }
     try {
-      await vpn.addSysVpnConfig(this.vpnConfig);
+      await addSysVpnConfig(this.vpnConfig);
       VpnConfigModel.getInstance().setNeedUpdateVpnList(true);
       this.backToListPage();
     } catch (err) {
@@ -109,7 +109,7 @@ export struct VpnEdit {
       return;
     }
     try {
-      await vpn.deleteSysVpnConfig(this.vpnConfig.vpnId);
+      await deleteSysVpnConfig(this.vpnConfig.vpnId);
       VpnConfigModel.getInstance().setNeedUpdateVpnList(true);
       this.backToListPage();
     }catch (err){
@@ -258,6 +258,5 @@ export struct VpnEdit {
     .height(ConfigData.WH_100_100)
   }
 }
-
 
 

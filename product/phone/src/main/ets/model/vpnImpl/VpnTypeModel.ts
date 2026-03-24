@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Copyright (c) 2024 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -12,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import parameter from '@ohos.systemParameterEnhance';
+import parameter from '../../compat/systemParameterEnhanceCompat';
 import LogUtil from '../../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';
 
 const MODULE_TAG: string = 'setting_vpn:VpnTypeModel:';

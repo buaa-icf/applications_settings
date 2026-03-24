@@ -14,7 +14,7 @@
  */
 
 import deviceInfo from '@ohos.deviceInfo';
-import parameter from '@ohos.systemparameter';
+import parameter from '../compat/systemParameterCompat';
 import OverdrawController from '../controller/developerOptions/OverdrawController';
 import UsbDebuggingController from '../controller/developerOptions/UsbDebuggingController';
 import LogUtil from '../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';

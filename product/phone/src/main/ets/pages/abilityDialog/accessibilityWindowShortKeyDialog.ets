@@ -14,9 +14,9 @@
  */
 
 import accessibility from '@ohos.accessibility';
-import config from '@ohos.accessibility.config';
+import config from '../../compat/accessibilityConfigCompat';
 import UIExtensionContentSession from '@ohos.app.ability.UIExtensionContentSession';
-import bundleMonitor from '@ohos.bundle.bundleMonitor';
+import bundleMonitor from '../../compat/bundleMonitorCompat';
 import { BusinessError } from '@ohos.base';
 import LogUtil from '../../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';
 import ConfigData from '../../../../../../../common/utils/src/main/ets/default/baseUtil/ConfigData';

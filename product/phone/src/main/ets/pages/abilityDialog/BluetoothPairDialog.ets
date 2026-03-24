@@ -17,7 +17,7 @@ import BluetoothDeviceController from '../../controller/bluetooth/BluetoothDevic
 import BluetoothModel, { BondState } from '../../model/bluetoothImpl/BluetoothModel';
 import deviceInfo from '@ohos.deviceInfo';
 import Display from '@ohos.display';
-import pbap from '@ohos.bluetooth.pbap';
+import { cancelPairingDevice, createPbapServerProfile } from '../../compat/bluetoothLegacyCompat';
 import LogUtil from '../../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';
 import sim from '@ohos.telephony.sim';
 import UIExtensionContentSession from '@ohos.app.ability.UIExtensionContentSession';
@@ -570,7 +570,7 @@ class PairDialogController {
   private controller?: CustomDialogController;
   private bluetoothDeviceController: BluetoothDeviceController = new BluetoothDeviceController();
   private pinType: number = -1;
-  private pbapServerProfile = pbap.createPbapServerProfile();
+  private pbapServerProfile = createPbapServerProfile();
 
   constructor(pinType: number, controller?: CustomDialogController) {
     this.pinType = pinType;
@@ -701,7 +701,7 @@ class PairDialogController {
     try {
       this.pbapServerProfile.setPhoneBookAccessAuthorization(deviceId, AccessAuthorization.REJECTED);
       this.pbapServerProfile.setShareType(deviceId, ShareType.SHARE_NOTHING);
-      connection.cancelPairingDevice(deviceId);
+      cancelPairingDevice(deviceId);
     } catch (err) {
       LogUtil.error('${TAG} onCancelClickForPinType02ForOther failed , BusinessError is ' + JSON.stringify(err));
     }

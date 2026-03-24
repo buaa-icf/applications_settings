@@ -13,7 +13,11 @@
  * limitations under the License.
  */
 
-import config from '@ohos.accessibility.config';
+import config, {
+  ClickResponseTime,
+  DaltonizationColorFilter,
+  RepeatClickInterval
+} from '../../compat/accessibilityConfigCompat';
 import LogUtil from '../../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';
 import { BusinessError } from '@ohos.base';
 
@@ -114,7 +118,7 @@ export class AccessibilitySettingModel {
     });
   }
 
-  static accessibilityColorCorrectionSet(targetName: config.DaltonizationColorFilter): void {
+  static accessibilityColorCorrectionSet(targetName: DaltonizationColorFilter): void {
     LogUtil.info(`${TAG} accessibilityColorCorrection config begin: ${targetName}`);
     config.daltonizationColorFilter.set(targetName).then(() => {
       LogUtil.info(`${TAG} daltonizationColorFilter config success`);
@@ -123,7 +127,7 @@ export class AccessibilitySettingModel {
     });
   }
 
-  static accessibilityClickResponseTimeSet(targetName: config.ClickResponseTime): void {
+  static accessibilityClickResponseTimeSet(targetName: ClickResponseTime): void {
     LogUtil.info(`${TAG} accessibilityClickResponseTime config begin: ${targetName}`);
     config.clickResponseTime.set(targetName).then(() => {
       LogUtil.info(`${TAG} clickResponseTime config success`);
@@ -132,7 +136,7 @@ export class AccessibilitySettingModel {
     });
   }
 
-  static accessibilityIgnoreRepeatClickTimeSet(targetName: config.RepeatClickInterval): void {
+  static accessibilityIgnoreRepeatClickTimeSet(targetName: RepeatClickInterval): void {
     LogUtil.info(`${TAG} accessibilityIgnoreRepeatClickTime config begin: ${targetName}`);
     config.repeatClickInterval.set(targetName).then(() => {
       LogUtil.info(`${TAG} ignoreRepeatClickTime config success`);

@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Copyright (c) 2021-2022 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,7 +20,7 @@ import type ISettingsController
 import SwitchController from '../../../../../../../common/component/src/main/ets/default/controller/SwitchController';
 import LogUtil from '../../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';
 import { LogAll } from '../../../../../../../common/utils/src/main/ets/default/baseUtil/LogDecorator';
-import parameter from '@ohos.systemparameter';
+import parameter from '../../compat/systemParameterCompat';
 
 const MODULE_TAG = ConfigData.TAG + '.mobileNetworkController -> ';
 

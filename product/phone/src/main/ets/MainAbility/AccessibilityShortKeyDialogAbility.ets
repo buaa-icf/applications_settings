@@ -37,11 +37,12 @@ export default class AccessibilityShortKeyDialogAbility extends UIExtensionAbili
     AppStorage.setOrCreate<UIExtensionContentSession>('accessibilityDialogSession', session);
 
     try {
-      (AppStorage.get<UIExtensionContentSession>('accessibilityDialogSession') as UIExtensionContentSession).loadContent('pages/abilityDialog/accessibilityWindowShortKeyDialog');
-      (AppStorage.get<UIExtensionContentSession>('accessibilityDialogSession') as UIExtensionContentSession).setWindowBackgroundColor('#00FFFFFF');
+      const contentSession = AppStorage.get<UIExtensionContentSession>('accessibilityDialogSession') as UIExtensionContentSession;
+      contentSession.loadContent('pages/abilityDialog/accessibilityWindowShortKeyDialog');
     } catch (errData) {
+      const contentSession = AppStorage.get<UIExtensionContentSession>('accessibilityDialogSession') as UIExtensionContentSession;
       LogUtil.error(`${TAG} loadContext errData is errCode: ${(errData as BusinessError).code} message:${(errData as BusinessError).message}`);
-      (AppStorage.get<UIExtensionContentSession>('accessibilityDialogSession') as UIExtensionContentSession).terminateSelf();
+      contentSession.terminateSelf();
       return;
     }
     LogUtil.info(`${TAG} onSessionCreate is end`);

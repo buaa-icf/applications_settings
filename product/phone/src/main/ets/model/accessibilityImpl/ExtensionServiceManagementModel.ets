@@ -15,8 +15,8 @@
 
 import { Context } from '@kit.AbilityKit';
 import router from '@ohos.router';
-import config from '@ohos.accessibility.config';
-import bundleMonitor from '@ohos.bundle.bundleMonitor';
+import config from '../../compat/accessibilityConfigCompat';
+import bundleMonitor from '../../compat/bundleMonitorCompat';
 import bundleManager from '@ohos.bundle.bundleManager';
 import { GlobalContext } from '../../../../../../../common/utils/src/main/ets/default/baseUtil/GlobalContext';
 import accessibility from '@ohos.accessibility';
@@ -231,7 +231,7 @@ export class ExtensionServiceManagementModel extends BaseModel {
     let moduleInfo: Array<bundleManager.HapModuleInfo> = bundleInfo.hapModulesInfo;
     if (moduleInfo.length > 0) {
       for (let hapInfo of moduleInfo) {
-        let bundleContext: Context = context.createBundleContext(bundleInfo.name);
+        let bundleContext: Context = context.createModuleContext(hapInfo.name);
         for (let ability of hapInfo.extensionAbilitiesInfo) {
           if (ability.name === serviceName && ability.descriptionId > 0) {
             LogUtil.info(`${MODULE_TAG} descriptionId: ${JSON.stringify(ability.descriptionId)}`);

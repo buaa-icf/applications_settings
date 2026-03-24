@@ -16,7 +16,7 @@
 import prompt from '@system.prompt';
 import common from '@ohos.app.ability.common';
 import Want from '@ohos.app.ability.Want';
-import dateTimeManager from '@ohos.enterprise.dateTimeManager';
+import dateTimeManager from '../../compat/enterpriseDateTimeManagerCompat';
 import LogUtil from '../../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';
 import { GlobalContext } from '../../../../../../../common/utils/src/main/ets/default/baseUtil/GlobalContext';
 import ConfigData from '../../../../../../../common/utils/src/main/ets/default/baseUtil/ConfigData';

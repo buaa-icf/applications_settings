@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import config from '@ohos.accessibility.config';
+import config, { DaltonizationColorFilter } from '../compat/accessibilityConfigCompat';
 import { BusinessError } from '@ohos.base';
 import LogUtil from '../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';
 import ConfigData from '../../../../../../common/utils/src/main/ets/default/baseUtil/ConfigData';
@@ -30,8 +30,8 @@ const BASIC_MODE_BLUE_AMBLYOPIA = 'Tritanomaly';
 struct AccessibilityColorCorrection {
   @State colorCorrectionIsOn: boolean = false;
   @State colorModeStatusText: string = '';
-  @State checked: config.DaltonizationColorFilter = 'Normal';
-  @State allModeNameList: config.DaltonizationColorFilter[] = [BASIC_MODE_GREEN_AMBLYOPIA, BASIC_MODE_RED_AMBLYOPIA, BASIC_MODE_BLUE_AMBLYOPIA];
+  @State checked: DaltonizationColorFilter = 'Normal';
+  @State allModeNameList: DaltonizationColorFilter[] = [BASIC_MODE_GREEN_AMBLYOPIA, BASIC_MODE_RED_AMBLYOPIA, BASIC_MODE_BLUE_AMBLYOPIA];
   private SelectAbilityScalingDialog: CustomDialogController = new CustomDialogController({
     builder: SelectAbilityScalingInformation({
       allModeNameList: $allModeNameList,
@@ -206,8 +206,8 @@ struct AccessibilityColorCorrection {
 struct SelectAbilityScalingInformation {
   controller?: CustomDialogController;
   @Link colorModeStatusText: string;
-  @Link checked: config.DaltonizationColorFilter;
-  @Link allModeNameList: Array<config.DaltonizationColorFilter>;
+  @Link checked: DaltonizationColorFilter;
+  @Link allModeNameList: Array<DaltonizationColorFilter>;
 
   build() {
     Column() {
@@ -220,7 +220,7 @@ struct SelectAbilityScalingInformation {
           .alignSelf(ItemAlign.Start);
 
         List() {
-          ForEach(this.allModeNameList, (item: config.DaltonizationColorFilter, index) => {
+          ForEach(this.allModeNameList, (item: DaltonizationColorFilter, index) => {
             ListItem() {
               Flex({ justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center }) {
                 Text((item === BASIC_MODE_GREEN_AMBLYOPIA) ? $r('app.string.green_amblyopia') :
@@ -272,7 +272,7 @@ struct SelectAbilityScalingInformation {
     .padding({ left: $r('app.float.distance_12'), right: $r('app.float.distance_12') });
   }
 
-  setAbilityText(ability: config.DaltonizationColorFilter): void {
+  setAbilityText(ability: DaltonizationColorFilter): void {
     LogUtil.info(`${TAG} set ability text ${ability}`);
     AccessibilitySettingModel.accessibilityColorCorrectionSet(ability);
   }

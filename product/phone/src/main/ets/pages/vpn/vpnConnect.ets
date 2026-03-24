@@ -17,7 +17,7 @@ import { BusinessError } from '@ohos.base';
 import deviceInfo from '@ohos.deviceInfo';
 import router from '@ohos.router';
 import util from '@ohos.util';
-import vpn from '@ohos.net.vpn';
+import { addSysVpnConfig, getSysVpnConfig } from '../../compat/vpnCompat';
 import { VpnConnectModel } from '../../model/vpnImpl/VpnConnectModel';
 import VpnConfig, { VpnListItem } from '../../model/vpnImpl/VpnConfig';
 import { SwanCtlModel } from '../../model/vpnImpl/SwanCtlModel';
@@ -49,7 +49,7 @@ export struct VpnConnect {
     if (vpnItem && vpnItem.vpnId) {
       LogUtil.info(MODULE_TAG + `vpnid = ${JSON.stringify(vpnItem.vpnId)}`)
       try {
-        let data: vpn.SysVpnConfig = await vpn.getSysVpnConfig(vpnItem.vpnId);
+        let data: VpnConfig = await getSysVpnConfig(vpnItem.vpnId);
         if (data) {
           this.vpnConfig = data as VpnConfig;
           if (this.vpnConfig.saveLogin) {
@@ -175,7 +175,7 @@ export struct VpnConnect {
         this.vpnConfig.vpnId = util.generateRandomUUID();
       }
       try {
-        await vpn.addSysVpnConfig(this.vpnConfig);
+        await addSysVpnConfig(this.vpnConfig);
         VpnConfigModel.getInstance().setNeedUpdateVpnList(true);
         VpnConnectModel.getInstance().setUp(this.vpnConfig);
       } catch (err) {
@@ -226,6 +226,5 @@ export struct VpnConnect {
     })
   }
 }
-
 
 

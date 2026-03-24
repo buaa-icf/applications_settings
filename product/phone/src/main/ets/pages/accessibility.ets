@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import bundleMonitor from '@ohos.bundle.bundleMonitor';
-import config from '@ohos.accessibility.config';
+import bundleMonitor from '../compat/bundleMonitorCompat';
+import config from '../compat/accessibilityConfigCompat';
 import accessibility from '@ohos.accessibility';
 import LogUtil from '../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';
 import { ResourceUtils } from '../model/accessibilityImpl/resourceUtils';

@@ -37,11 +37,12 @@ export default class BluetoothAbility extends UIExtensionAbility {
     AppStorage.setOrCreate<UIExtensionContentSession>('BluetoothAbilityDialogSession', session);
     AppStorage.setOrCreate<string>('BluetoothBundleName', want.parameters?.bundleName);
     try {
-      (AppStorage.get<UIExtensionContentSession>('BluetoothAbilityDialogSession') as UIExtensionContentSession).loadContent('pages/abilityDialog/BluetoothDialog');
-      (AppStorage.get<UIExtensionContentSession>('BluetoothAbilityDialogSession') as UIExtensionContentSession).setWindowBackgroundColor('#00FFFFFF');
+      const contentSession = AppStorage.get<UIExtensionContentSession>('BluetoothAbilityDialogSession') as UIExtensionContentSession;
+      contentSession.loadContent('pages/abilityDialog/BluetoothDialog');
     } catch (errData) {
+      const contentSession = AppStorage.get<UIExtensionContentSession>('BluetoothAbilityDialogSession') as UIExtensionContentSession;
       LogUtil.error(`${TAG} loadContext errData is errCode: ${(errData as BusinessError).code} message:${(errData as BusinessError).message}`);
-      (AppStorage.get<UIExtensionContentSession>('BluetoothAbilityDialogSession') as UIExtensionContentSession).terminateSelf();
+      contentSession.terminateSelf();
       return;
     }
     LogUtil.info(`${TAG} onSessionCreate is end`);

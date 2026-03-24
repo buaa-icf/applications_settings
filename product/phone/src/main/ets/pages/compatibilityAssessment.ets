@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-import deviceAttest from '@ohos.deviceAttest'
+import { getAttestStatus } from '../compat/deviceAttestCompat'
 import ConfigData from '../../../../../../common/utils/src/main/ets/default/baseUtil/ConfigData';
 import HeadComponent from '../../../../../../common/component/src/main/ets/default/headComponent';
 import LogUtil from '../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';
@@ -96,9 +96,9 @@ struct compatibilityAssessment {
   aboutToAppear(): void{
     this.assessmentIntroduction = JSON.parse(JSON.stringify($r("app.string.assessmentIntroduction")))
     try {
-      deviceAttest.getAttestStatus().then((attestResultInfo) => {
-         let authResult = attestResultInfo.authResult
-         let softwareResult = attestResultInfo.softwareResult
+      getAttestStatus().then((attestResultInfo) => {
+         let authResult: number = attestResultInfo.authResult
+         let softwareResult: number = attestResultInfo.softwareResult
         if(authResult == 0&&softwareResult == 0){
           this.assessmentResult = JSON.parse(JSON.stringify($r("app.string.assessmentPassed")))
           this.assessmentImage = '/res/image/assessmentPassed-light.svg'

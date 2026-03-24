@@ -16,8 +16,8 @@
 import { BusinessError } from '@ohos.base';
 import common from '@ohos.app.ability.common';
 import router from '@ohos.router';
-import vpn from '@ohos.net.vpn';
 import VpnLine from './vpnLine';
+import { getSysVpnConfigList } from '../../compat/vpnCompat';
 import VpnConfig, { VpnListItem } from '../../model/vpnImpl/VpnConfig';
 import { VpnConnectModel } from '../../model/vpnImpl/VpnConnectModel';
 import { SwanCtlModel } from '../../model/vpnImpl/SwanCtlModel';
@@ -145,7 +145,7 @@ struct VPNList {
   async updateVpnList() {
     this.isLoading = true;
     try {
-      let data: vpn.SysVpnConfig[] = await vpn.getSysVpnConfigList();
+      let data: VpnConfig[] = await getSysVpnConfigList();
       if (data) {
         let list = data as VpnListItem[];
         let currentVpnId = VpnConnectModel.getInstance().getConnectedVpnId();

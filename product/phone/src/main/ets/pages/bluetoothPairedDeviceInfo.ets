@@ -25,8 +25,7 @@ import connection from '@ohos.bluetooth.connection';
 import ProfileComponent from '../../../../../../common/component/src/main/ets/default/profileComponent';
 import deviceInfo from '@ohos.deviceInfo';
 import { LengthMetrics } from '@ohos.arkui.node';
-import map from '@ohos.bluetooth.map';
-import pbap from '@ohos.bluetooth.pbap';
+import { createMapMseProfile, createPbapServerProfile } from '../compat/bluetoothLegacyCompat';
 import { SymbolGlyphModifier } from '@kit.ArkUI';
 
 // let param;
@@ -75,8 +74,8 @@ struct BluetoothPairedDeviceInfo {
   @State shareTypeName: ResourceStr = '';
   @State selectIconModifier: SymbolGlyphModifier =
     new SymbolGlyphModifier($r('sys.symbol.checkmark')).fontSize('24vp');
-  public mapProfile = map.createMapMseProfile();
-  public pbapProfile = pbap.createPbapServerProfile();
+  public mapProfile = createMapMseProfile();
+  public pbapProfile = createPbapServerProfile();
   private controller: BluetoothDeviceController = new BluetoothDeviceController()
 
   private setShareType(name: ResourceStr): void {
@@ -120,7 +119,7 @@ struct BluetoothPairedDeviceInfo {
     let param = Router.getParams();
     this.bluetoothDevice = JSON.parse((param as ParamsInterface).bluetoothDevice.toString());
     deviceId = this.bluetoothDevice.deviceId;
-    this.pbapProfile.getShareType(deviceId).then((type) => {
+    this.pbapProfile.getShareType(deviceId).then((type: number) => {
       LogUtil.info(`getShareType: ${type}`)
       this.shareType = type;
     })

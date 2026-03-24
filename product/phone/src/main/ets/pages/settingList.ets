@@ -15,7 +15,7 @@
 
 import Router from '@system.router';
 import deviceInfo from '@ohos.deviceInfo';
-import parameter from '@ohos.systemparameter';
+import parameter from '../compat/systemParameterCompat';
 import FeatureAbility from '@ohos.ability.featureAbility';
 import WifiModel from '../model/wifiImpl/WifiModel';
 import BluetoothModel from '../model/bluetoothImpl/BluetoothModel';

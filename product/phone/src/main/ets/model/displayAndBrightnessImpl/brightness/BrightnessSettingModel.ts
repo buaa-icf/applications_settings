@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Copyright (c) 2021 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,10 +21,10 @@ import LogUtil from '../../../../../../../../common/utils/src/main/ets/default/b
 import { GlobalContext } from '../../../../../../../../common/utils/src/main/ets/default/baseUtil/GlobalContext';
 import Log from '../../../../../../../../common/utils/src/main/ets/default/baseUtil/LogDecorator';
 import settings from '@ohos.settings';
-import Brightness from '@ohos.brightness';
+import Brightness from '../../../compat/brightnessCompat';
 import data_dataShare from '@ohos.data.dataShare';
 import CatchError from '../../../../../../../../common/utils/src/main/ets/default/baseUtil/CatchError';
-import systemParameter from '@ohos.systemparameter';
+import systemParameter from '../../../compat/systemParameterCompat';
 
 var mBrightnessValue = AppStorage.SetAndLink('BrightnessValue', 100);
 

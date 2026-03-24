@@ -70,7 +70,6 @@ export default class BluetoothPairDialogAbility extends UIExtensionAbility {
     AppStorage.setOrCreate<number>('PairPinType', Number.parseInt(want.parameters?.pinType));
     try {
       session.loadContent('pages/abilityDialog/BluetoothPairDialog');
-      session.setWindowBackgroundColor('#00FFFFFF');
     } catch (err) {
       LogUtil.error(`${TAG} onSessionCreate failed`);
     }

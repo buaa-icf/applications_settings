@@ -14,8 +14,8 @@
  */
 
 import accessibility from '@ohos.accessibility';
-import config from '@ohos.accessibility.config';
-import bundleMonitor from '@ohos.bundle.bundleMonitor';
+import config from '../compat/accessibilityConfigCompat';
+import bundleMonitor from '../compat/bundleMonitorCompat';
 import { BusinessError } from '@ohos.base';
 import { ResourceUtils } from '../model/accessibilityImpl/resourceUtils';
 import LogUtil from '../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';

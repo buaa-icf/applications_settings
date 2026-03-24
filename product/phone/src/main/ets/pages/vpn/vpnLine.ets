@@ -15,8 +15,8 @@
 
 import { BusinessError } from '@ohos.base';
 import deviceInfo from '@ohos.deviceInfo';
-import vpn from '@ohos.net.vpn';
 import router from '@ohos.router';
+import { getSysVpnConfig } from '../../compat/vpnCompat';
 import { VpnConnectModel } from '../../model/vpnImpl/VpnConnectModel';
 import VpnConfig, { VpnListItem } from '../../model/vpnImpl/VpnConfig';
 import { VpnConfigModel } from '../../model/vpnImpl/VpnConfigModel';
@@ -90,7 +90,7 @@ export default struct VpnLine {
       return;
     }
     try {
-      let data: vpn.SysVpnConfig = await vpn.getSysVpnConfig(this.vpnListItem?.vpnId);
+      let data: VpnConfig = await getSysVpnConfig(this.vpnListItem?.vpnId);
       if (data) {
         router.pushUrl({
           url: 'pages/vpn/vpnEdit',

@@ -13,7 +13,7 @@
  * limitations under the License.   clickResponseTime   ignoreRepeatClick
  */
 
-import config from '@ohos.accessibility.config';
+import config, { ClickResponseTime, RepeatClickInterval } from '../compat/accessibilityConfigCompat';
 import { BusinessError } from '@ohos.base';
 import LogUtil from '../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';
 import ConfigData from '../../../../../../common/utils/src/main/ets/default/baseUtil/ConfigData';
@@ -29,12 +29,12 @@ const BASIC_SUSTAIN_DURATION_LONG = 'Long';
 @Component
 struct AccessibilityScreenTouch {
   @State clickResponseTimeText: string = '';
-  @State checked: config.ClickResponseTime = 'Short';
+  @State checked: ClickResponseTime = 'Short';
   @State ignoreRepeatClickIsOn: boolean = false;
   @State ignoreRepeatClickTimeText: string = '';
   @State setIgnoreRepeatClickTime: number = 0;
   @State ignoreRepeatFlag: boolean = false;
-  @State allClickResponseTimeList: config.ClickResponseTime[] = [BASIC_SUSTAIN_DURATION_SHORT, BASIC_SUSTAIN_DURATION_CENTRE, BASIC_SUSTAIN_DURATION_LONG];
+  @State allClickResponseTimeList: ClickResponseTime[] = [BASIC_SUSTAIN_DURATION_SHORT, BASIC_SUSTAIN_DURATION_CENTRE, BASIC_SUSTAIN_DURATION_LONG];
   private SelectAbilityScalingDialog: CustomDialogController = new CustomDialogController({
     builder: SelectAbilityScalingInformation({
       allClickResponseTimeList: $allClickResponseTimeList,
@@ -272,7 +272,7 @@ struct AccessibilityScreenTouch {
 
   setNumberBecomeValue(value: number): void {
     LogUtil.info(`${TAG} setNumberBecomeValue ${value}`);
-    let repeatClickValue: config.RepeatClickInterval = 'Shortest';
+    let repeatClickValue: RepeatClickInterval = 'Shortest';
     switch (value) {
       case 0:
         repeatClickValue = 'Shortest';
@@ -367,8 +367,8 @@ struct AccessibilityScreenTouch {
 struct SelectAbilityScalingInformation {
   controller?: CustomDialogController;
   @Link clickResponseTimeText: string;
-  @Link checked: config.ClickResponseTime;
-  @Link allClickResponseTimeList: Array<config.ClickResponseTime>;
+  @Link checked: ClickResponseTime;
+  @Link allClickResponseTimeList: Array<ClickResponseTime>;
 
   build() {
     Column() {
@@ -381,7 +381,7 @@ struct SelectAbilityScalingInformation {
           .alignSelf(ItemAlign.Start);
 
         List() {
-          ForEach(this.allClickResponseTimeList, (item: config.ClickResponseTime, index) => {
+          ForEach(this.allClickResponseTimeList, (item: ClickResponseTime, index) => {
             ListItem() {
               Flex({ justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center }) {
                 Text((item === BASIC_SUSTAIN_DURATION_SHORT) ? $r('app.string.default_short') :
@@ -433,7 +433,7 @@ struct SelectAbilityScalingInformation {
     .padding({ left: $r('app.float.distance_12'), right: $r('app.float.distance_12') });
   }
 
-  setAbilityText(ability: config.ClickResponseTime): void {
+  setAbilityText(ability: ClickResponseTime): void {
     LogUtil.info(`${TAG} set ability text ${ability}`);
     AccessibilitySettingModel.accessibilityClickResponseTimeSet(ability);
   }

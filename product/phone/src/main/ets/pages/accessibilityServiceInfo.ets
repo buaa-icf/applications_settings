@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-import bundleMonitor from '@ohos.bundle.bundleMonitor';
+import bundleMonitor from '../compat/bundleMonitorCompat';
 import router from '@ohos.router';
 import deviceInfo from '@ohos.deviceInfo';
 import accessibility from '@ohos.accessibility';
-import config from '@ohos.accessibility.config';
+import config from '../compat/accessibilityConfigCompat';
 import { ResourceUtils } from '../model/accessibilityImpl/resourceUtils';
 import LogUtil from '../../../../../../common/utils/src/main/ets/default/baseUtil/LogUtil';
 import ConfigData from '../../../../../../common/utils/src/main/ets/default/baseUtil/ConfigData';
