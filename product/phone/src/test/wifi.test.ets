@@ -109,5 +109,15 @@ export default function wifiTest() {
 
       expect(page.isNeedRenderConnectedWiFi()).assertTrue()
     })
+
+    it('returns false when the connected wifi arrow is missing', 0, () => {
+      const page = createPage()
+      const connectedWiFi = createConnectedWiFi()
+      connectedWiFi.settingArrow = undefined
+      page.isWiFiEnabled = true
+      page.connectedWiFi = connectedWiFi
+
+      expect(page.isNeedRenderConnectedWiFi()).assertFalse()
+    })
   })
 }
